@@ -1,0 +1,245 @@
+/* Основной контейнер страницы */
+.create-trip-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f9fbf8; /* Светлый фон как на верификации */
+  min-height: calc(100vh - 70px);
+}
+
+/* Карточка формы */
+.trip-form-card {
+  background: white;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(45, 80, 22, 0.08);
+  width: 100%;
+  max-width: 800px; /* Увеличил ширину, так как полей много */
+}
+
+.trip-form-card h2 {
+  color: #2d5016;
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* Сетка формы */
+.trip-grid-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Элемент формы */
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Поля на всю ширину */
+.full-width {
+  grid-column: span 2;
+}
+
+.form-item label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #2d5016;
+}
+
+/* Общие стили для инпутов, селектов и текстовых зон */
+.form-item input, 
+.form-item textarea, 
+.form-item select {
+  padding: 12px;
+  border: 1px solid rgba(45, 80, 22, 0.15);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+.form-item input:focus, 
+.form-item textarea:focus,
+.form-item select:focus {
+  outline: none;
+  border-color: #2d5016;
+  box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.1);
+}
+
+/* Кастомный селект (копируем логику с верификации) */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+}
+
+.select-wrapper::after {
+  content: '▼';
+  font-size: 0.7rem;
+  color: #2d5016;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Загрузка файлов */
+.file-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 2px dashed rgba(45, 80, 22, 0.3);
+  border-radius: 12px;
+  cursor: pointer;
+  background: #f3fff1;
+  transition: all 0.2s;
+  color: #2d5016;
+  font-weight: 600;
+}
+
+.file-upload-label:hover {
+  background: #eafff0;
+  border-color: #2d5016;
+}
+
+.file-upload-label input {
+  display: none;
+}
+
+.file-preview {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+}
+
+/* Кнопка отправки */
+.submit-trip-btn {
+  grid-column: span 2;
+  margin-top: 10px;
+  padding: 16px;
+  background: #2d5016;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.submit-trip-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.submit-trip-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Оповещения */
+.alert {
+  grid-column: span 2;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.alert.success {
+  background: #f3fff1;
+  color: #2d5016;
+  border: 1px solid #2d5016;
+}
+
+.alert.error {
+  background: #fff5f5;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+}
+
+/* Адаптивность для мобилок */
+@media (max-width: 600px) {
+  .trip-grid-form {
+    grid-template-columns: 1fr;
+  }
+  .form-item, .full-width, .submit-trip-btn, .alert {
+    grid-column: span 1;
+  }
+}
+
+/* ... твои предыдущие стили ... */
+
+.file-preview-container {
+  margin-top: 15px;
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(45, 80, 22, 0.1);
+}
+
+.file-preview-container p {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2d5016;
+  font-size: 0.85rem;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.file-preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.05);
+  font-size: 0.85rem;
+}
+
+.file-preview-item button {
+  background: #ffeded;
+  color: #c0392b;
+  border: none;
+  border-radius: 4px;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.file-preview-item button:hover {
+  background: #ffdadb;
+}
+
+.create-trip-page {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f9fbf8;
+  min-height: calc(100vh - 70px);
+}

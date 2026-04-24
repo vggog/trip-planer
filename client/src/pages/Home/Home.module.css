@@ -1,0 +1,188 @@
+/* Базовый оберточный слой */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* ИЗМЕНЕНИЯ ТУТ: */
+    justify-content: flex-start; /* Прижимаем к верху */
+    padding-top: 2vh;           /* Отступ сверху (10% от высоты экрана) */
+    padding-bottom: 50px;
+    
+    color: white;
+    box-sizing: border-box;
+}
+
+.heroContent {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Можно также уменьшить отступ у заголовка, чтобы карточка была еще ближе */
+.heroContent h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem; /* Уменьшили с 2rem */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    font-weight: 700;
+}
+
+/* Карточка поиска */
+.searchCard {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.searchForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.formGroup label {
+    display: block;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Общие стили для инпутов, текстового поиска и селекта */
+.formGroup input, 
+.formGroup select {
+    width: 100%;
+    height: 60px; /* "Толщина" полей */
+    box-sizing: border-box;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 0 1.2rem;
+    font-size: 1.05rem;
+    font-family: inherit;
+    background-color: #fff;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.formGroup input:focus {
+    border-color: #2d5016;
+}
+
+.formGroup input[type="text"]::placeholder {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+/* Кнопка поиска - Акцентная и мощная */
+.searchBtn {
+    width: 100%;
+    height: 65px; /* Кнопка чуть толще полей */
+    background-color: #2d5016;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.3);
+    margin-top: 0.5rem;
+}
+
+.searchBtn:hover {
+    background-color: #1f3710;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(45, 80, 22, 0.4);
+}
+
+.searchBtn:active {
+    transform: translateY(0);
+}
+
+/* Кнопка сброса - Текстовая под основной кнопкой */
+.resetBtn {
+    background: none;
+    border: none;
+    color: #888;
+    text-decoration: underline;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    padding: 5px;
+    animation: fadeIn 0.4s ease;
+}
+
+.resetBtn:hover {
+    color: #cc0000;
+}
+
+/* Сетка результатов (ниже фона) */
+.popularRoutes {
+    padding: 5rem 5%;
+    background: #f8f9fa;
+}
+
+.routesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.emptyText {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #666;
+    font-size: 1.05rem;
+}
+
+.loadMoreTrigger {
+    width: 100%;
+    height: 1px;
+    margin-top: 1rem;
+}
+
+.loadingMoreText {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Адаптивность для заголовка */
+@media (max-width: 600px) {
+    .heroContent h1 { font-size: 1.8rem; }
+    .searchCard { padding: 1.5rem; }
+}

@@ -1,0 +1,567 @@
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 20px 50px;
+}
+
+.backBtn {
+    background: none;
+    border: none;
+    color: #2d5016;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.tripType {
+    background: #e8f5e8;
+    color: #2d5016;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.mainInfo {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 40px;
+}
+
+.descriptionCard {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+.detailsSection {
+    margin-bottom: 30px;
+}
+
+.detailsSection h2, .detailsSection h3 {
+    color: #2d5016;
+    margin-bottom: 15px;
+    border-left: 4px solid #2d5016;
+    padding-left: 15px;
+}
+
+.dateGrid {
+    display: flex;
+    gap: 30px;
+    background: #f9fbf9;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.dateInfo {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.detailText {
+    line-height: 1.8;
+    color: #444;
+    white-space: pre-wrap;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.priceCard, .guideCard {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.guideCard {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.price {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #2d5016;
+}
+
+.spots {
+    color: #666;
+    margin-top: 5px;
+}
+
+.bookBtn {
+    width: 100%;
+    height: 55px;
+    background: #2d5016;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: opacity 0.2s;
+}
+
+.bookBtn:hover { opacity: 0.9; }
+.bookBtn:disabled { background: #ccc; cursor: not-allowed; }
+
+.guideTripsBtn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    background: transparent;
+    color: #2d5016;
+    border: 1px solid #2d5016;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.guideTripsBtn:hover {
+    background: #2d5016;
+    color: white;
+}
+
+@media (max-width: 850px) {
+    .mainInfo { grid-template-columns: 1fr; }
+}
+
+/* Блок дат */
+.dateTimeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+}
+
+.timelineItem {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+}
+
+.timelinePoint {
+    color: #2d5016;
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+.timelineContent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.timelineLabel {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    font-weight: 700;
+}
+
+.timelineDate {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.timelineTime {
+    font-size: 0.95rem;
+    color: #2d5016;
+    font-weight: 500;
+    background: #e8f5e8;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+/* Соединительная линия между датами */
+.timelineConnector {
+    width: 40px;
+    height: 2px;
+    background: #eee;
+    align-self: center;
+    margin: 0 20px;
+    position: relative;
+}
+
+.timelineConnector::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: -11px;
+    color: #eee;
+    font-size: 1.2rem;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .dateTimeline {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timelineConnector {
+        width: 2px;
+        height: 30px;
+        margin: 0 0 0 7px;
+    }
+    .timelineConnector::after {
+        content: '↓';
+        right: -7px;
+        top: 20px;
+    }
+}
+
+.sectionTitle {
+    color: #2d5016;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Сетка по 3 фото в ряд */
+.photoGrid {
+    display: grid;
+    /* Строго 3 колонки на десктопе */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 15px; /* Отступы между фото */
+    width: 100%;
+}
+
+.photoItem {
+    width: 100%;
+    /* Делаем все превью квадратными или 4:3 для аккуратности */
+    aspect-ratio: 4 / 3; 
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f0f0f0;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photoItem:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tripImage {
+    width: 100%;
+    height: 100%;
+    /* Масштабируем фото, чтобы оно заполнило блок без искажений */
+    object-fit: cover; 
+    display: block;
+    transition: opacity 0.3s;
+}
+
+.tripImage:hover {
+    opacity: 0.9;
+}
+
+/* Адаптивность: на планшетах 2 в ряд, на телефонах 1 в ряд */
+@media (max-width: 900px) {
+    .photoGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .photoGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bookingError {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #fff1f0;
+    border: 1px solid #ffa39e;
+    border-radius: 8px;
+    color: #cf1322;
+    font-size: 0.85rem;
+    text-align: center;
+    line-height: 1.4;
+    animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Контейнер уведомления */
+.successToast {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    padding: 16px 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 3000;
+    animation: slideIn 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.toastIcon {
+    background: #52c41a;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.toastText {
+    display: flex;
+    flex-direction: column;
+}
+
+.toastText strong {
+    color: #1b470b;
+    font-size: 1rem;
+}
+
+.toastText span {
+    color: #52c41a;
+    font-size: 0.85rem;
+}
+
+/* Ошибка (красная рамка под кнопкой) */
+.bookingError {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fff2f0;
+    border: 1px solid #ffccc7;
+    border-radius: 8px;
+    color: #ff4d4f;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.bookingStatus {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f5f5f5;
+    color: #444;
+    font-weight: 600;
+    text-align: center;
+}
+
+.reviewsHint {
+    color: #666;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.reviewsList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.reviewItem {
+    padding: 16px 18px;
+    background: #f9fbf9;
+    border: 1px solid #e8efe8;
+    border-radius: 12px;
+}
+
+.reviewHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.reviewAuthor {
+    font-weight: 700;
+    color: #2d5016;
+    font-size: 1rem;
+}
+
+.stars {
+    letter-spacing: 2px;
+    font-size: 1.1rem;
+    line-height: 1;
+    user-select: none;
+}
+
+.starFilled {
+    color: #c9a227;
+}
+
+.starEmpty {
+    color: #d4d4d4;
+}
+
+.reviewText {
+    margin: 0;
+    line-height: 1.65;
+    color: #444;
+    white-space: pre-wrap;
+}
+
+.reviewForm {
+    margin-bottom: 24px;
+    padding: 18px;
+    background: #fdfdfb;
+    border: 1px solid #e8efe8;
+    border-radius: 12px;
+}
+
+.reviewFormHint {
+    margin: 0 0 14px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.reviewRatingRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.reviewRatingLabel {
+    font-weight: 600;
+    color: #2d5016;
+    font-size: 0.9rem;
+}
+
+.reviewStarPick {
+    display: flex;
+    gap: 4px;
+}
+
+.reviewStarBtn {
+    background: none;
+    border: none;
+    padding: 0 4px;
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #d4d4d4;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.reviewStarBtn:hover {
+    transform: scale(1.08);
+}
+
+.reviewStarBtnActive {
+    color: #c9a227;
+}
+
+.reviewTextarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+.reviewTextarea:focus {
+    outline: none;
+    border-color: #2d5016;
+}
+
+.reviewFormError {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #fff2f0;
+    border: 1px solid #ffccc7;
+    border-radius: 8px;
+    color: #cf1322;
+    font-size: 0.85rem;
+}
+
+.reviewFormSuccess {
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    border-radius: 8px;
+    color: #389e0d;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.reviewSubmitBtn {
+    width: 100%;
+    max-width: 220px;
+    padding: 12px 20px;
+    background: #2d5016;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.reviewSubmitBtn:hover:not(:disabled) {
+    opacity: 0.92;
+}
+
+.reviewSubmitBtn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+/* Анимация вылета справа */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

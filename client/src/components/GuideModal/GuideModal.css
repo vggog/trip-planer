@@ -1,0 +1,218 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Полупрозрачный черный фон */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000; /* Выше всех элементов */
+  backdrop-filter: blur(2px); /* Легкое размытие заднего плана */
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+/* Контент модального окна (аналог .register-card) */
+.modal-content {
+  background: #ffffff;
+  padding: 2.5rem; /* Как в .register-card */
+  border-radius: 12px; /* Как в .register-card */
+  box-shadow: 0 10px 30px rgba(20, 60, 30, 0.1); /* Глубокая мягкая тень */
+  border: 1px solid rgba(45, 80, 22, 0.04); /* Тонкая рамка */
+  width: 100%;
+  max-width: 580px; /* Чуть шире чем .register-card для удобства текста */
+  position: relative;
+  overflow-y: auto; /* Прокрутка если текст не помещается */
+  max-height: 90vh; /* Ограничение по высоте */
+}
+
+/* Заголовок модалки */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee; /* Разделительная линия */
+}
+
+.modal-title {
+  margin: 0;
+  color: #2d5016; /* Фирменный зеленый цвет */
+  font-size: 1.6rem;
+}
+
+/* Кнопка закрытия (крестик) */
+.close-button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: #333;
+}
+
+/* Тело модалки */
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-label {
+  color: #666;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.info-value {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.info-text {
+  color: #444;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Баджи статуса */
+.status-badge {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-approved {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Навыки (чипсы) */
+.skills-section {
+  margin-top: 0.5rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.skill-tag {
+  background: #f3fff1; /* Очень светлый зеленый */
+  color: #2d5016; /* Фирменный зеленый */
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(45,80,22,0.1);
+}
+
+/* Разделитель */
+.modal-divider {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 2rem 0;
+}
+
+/* Секция действий */
+.modal-actions-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Кнопки как в .register-btn */
+.approve-btn, .reject-submit-btn, .reject-init-btn, .cancel-btn {
+  padding: 0.95rem 1rem; /* Как в .register-btn */
+  border-radius: 8px; /* Как в .register-btn */
+  font-weight: 700; /* Как в .register-btn */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-size: 1rem;
+}
+
+.approve-btn, .reject-submit-btn {
+  background: #2d5016; /* Фирменный зеленый */
+  color: white;
+  flex: 2; /* Больше места для основной кнопки */
+}
+
+.approve-btn:hover, .reject-submit-btn:hover {
+  background: #1f3710; /* Темно-зеленый */
+}
+
+.reject-init-btn, .cancel-btn {
+  background: #f8d7da; /* Светло-красный */
+  color: #721c24; /* Темно-красный */
+  flex: 1;
+}
+
+.reject-init-btn:hover, .cancel-btn:hover {
+  background: #f1c5c9;
+}
+
+.approve-btn:disabled, .reject-submit-btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+/* Форма отклонения */
+.reject-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reject-textarea {
+  width: 100%;
+  height: 110px;
+  padding: 0.9rem 1rem; /* Как в .form-group input */
+  border: 1px solid #ddd; /* Как в .form-group input */
+  border-radius: 8px; /* Как в .form-group input */
+  font-size: 1rem;
+  resize: none; /* Запрет изменения размера */
+  box-sizing: border-box; /* Для правильного расчета ширины с padding */
+  font-family: inherit; /* Использовать шрифт body */
+}
+
+.reject-textarea:focus {
+  outline: none;
+  border-color: #2d5016; /* Фирменный зеленый при фокусе */
+}
+
+.form-submit-row {
+  display: flex;
+  gap: 1rem;
+}

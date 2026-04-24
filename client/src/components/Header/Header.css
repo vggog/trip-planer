@@ -1,0 +1,242 @@
+.main-header {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.header-brand-box {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2d5016;
+  text-decoration: none;
+  background: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hamburger-btn {
+  background: #ffffff;
+  border: 2px solid #2d5016;
+  color: #2d5016;
+  width: 45px;
+  height: 45px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: 0.2s;
+}
+
+.hamburger-btn:hover {
+  background: #f3fff1;
+}
+
+.login-btn-simple {
+  padding: 8px 20px;
+  background: #2d5016;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- SIDEBAR --- */
+.side-drawer {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+  z-index: 2000;
+  transition: right 0.3s ease-in-out;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.side-drawer.open {
+  right: 0;
+}
+
+.drawer-close-x {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: #2d5016;
+  cursor: pointer;
+}
+
+.drawer-profile-card {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
+}
+
+/* Стили для кликабельной аватарки */
+.avatar-upload-container {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #f3fff1;
+  transition: transform 0.2s ease;
+}
+
+.avatar-upload-container:hover {
+  transform: scale(1.05);
+}
+
+.drawer-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-edit-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.avatar-upload-container:hover .avatar-edit-overlay {
+  opacity: 1;
+}
+
+.avatar-edit-overlay span {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.drawer-name {
+  margin: 10px 0 5px;
+  color: #2d5016;
+  font-size: 1.2rem;
+}
+
+.drawer-contact-info {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.drawer-contact-info p {
+  margin: 4px 0;
+}
+
+.drawer-status-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+.drawer-status-label.approved {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.drawer-status-label.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.drawer-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.drawer-nav-links a:hover {
+  background: #f3fff1;
+  color: #2d5016;
+}
+
+.highlight-link {
+  background: #fff3cd !important;
+  color: #856404 !important;
+}
+
+.drawer-divider {
+  height: 1px;
+  background: #eee;
+  margin: 10px 0;
+}
+
+.drawer-logout-btn {
+  margin-top: auto;
+  background: #fff5f5;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.drawer-logout-btn:hover {
+  background: #ffebeb;
+}
+
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 1500;
+}

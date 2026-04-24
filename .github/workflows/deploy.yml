@@ -1,0 +1,28 @@
+name: Deploy Trip Planner
+
+on:
+  push:
+    branches: [ "develop" ] # Деплоим только при пуше в основную ветку
+
+jobs:
+  deploy:
+    # Используем лейбл нашего нового раннера в докере
+    runs-on: [self-hosted, docker-build]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create .env file
+        run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
+
+      - name: Build and Deploy
+        run: |
+          # -p trip_planner дает уникальное имя проекту
+          docker compose -p trip_planner up -d --build
+
+      - name: Cleanup old images
+        run: |
+          # Удаляем старые слои, чтобы не забить диск сервера
+          docker image prune -f

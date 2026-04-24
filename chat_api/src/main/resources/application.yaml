@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: chat_api
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://chat-db:5432/${CHAT_POSTGRES_DB}
+    username: ${CHAT_POSTGRES_USER}
+    password: ${CHAT_POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+    show-sql: ${SPRING_JPA_SHOW_SQL}
+
+jwt:
+  secret: ${APP_JWT_SECRET}
+
+server:
+  port: ${CHAT_PORT}
+
+logging:
+  level:
+    org.springframework.web.socket: DEBUG
+    org.springframework.web.socket.messaging: DEBUG
+    org.springframework.messaging: DEBUG
+    ru.diplom.chat_api.configuration.WebSocketConfig: DEBUG
+    ru.diplom.chat_api.component.AuthChannelInterceptor: DEBUG
+    ru.diplom.chat_api.component.JwtHandshakeInterceptor: DEBUG
