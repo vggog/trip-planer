@@ -1,0 +1,114 @@
+/* Minimal styles inspired by markup/style.css for the login page */
+.login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.28)), url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=2100&q=80') center/cover no-repeat;
+  background-blend-mode: overlay;
+  position: relative;
+}
+
+.login-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(20,60,30,0.04);
+  border: 1px solid rgba(45,80,22,0.04);
+  width: 100%;
+  max-width: 420px;
+  transform: translateY(-6vh);
+}
+
+.brand-link {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 50;
+  color: #2d5016;
+  font-weight: 700;
+  text-decoration: none;
+  background: rgba(255,255,255,0.9);
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  border: 1px solid rgba(45,80,22,0.06);
+}
+
+.brand-link:hover { opacity: 0.98; }
+
+.login-title {
+  margin-bottom: 1rem;
+  color: #2d5016;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2d5016;
+  box-shadow: 0 0 0 4px rgba(45,80,22,0.06);
+}
+
+.login-btn {
+  margin-top: 0.5rem;
+  background: #2d5016;
+  color: white;
+  border: none;
+  padding: 0.95rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-btn:hover { background: #1f3710; transform: translateY(-2px); }
+
+@media (max-width: 480px) {
+  .login-card { padding: 1.25rem; transform: translateY(-3vh); }
+}
+
+.register-link {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 2px solid #2d5016;
+  color: #2d5016;
+  text-decoration: none;
+  font-weight: 600;
+  background: white;
+}
+
+.register-link:hover {
+  background: #f3fff1;
+}

@@ -1,0 +1,93 @@
+package trip_planer.configuration;
+
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import trip_planer.component.JwtAuthenticationFilter;
+import trip_planer.model.enums.Role;
+import trip_planer.service.CustomUserDetailsService;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfiguration {
+
+    private final CustomUserDetailsService userDetailsService;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+        .cors(cors -> cors.configurationSource(request -> {
+                CorsConfiguration config = new CorsConfiguration();
+                config.setAllowedOrigins(List.of("http://localhost:5173")); // Твой фронтенд
+                config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                config.setAllowedHeaders(List.of("*"));
+                config.setAllowCredentials(true);
+                return config;
+            }))
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/guides/trips/create").hasRole(Role.ROLE_GUIDE.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/guides/trips/**").hasRole(Role.ROLE_GUIDE.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/guides/bookings/**").hasRole(Role.ROLE_GUIDE.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/trips/guide").hasRole(Role.ROLE_GUIDE.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/travelers/bookings/**").hasRole(Role.ROLE_TRAVELER.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/travelers/profile/**").hasRole(Role.ROLE_TRAVELER.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/trips/traveler").hasRole(Role.ROLE_TRAVELER.name().replace("ROLE_", ""))
+                        .requestMatchers(HttpMethod.POST, "/api/reviews/add-review").hasRole(Role.ROLE_TRAVELER.name().replace("ROLE_", ""))
+                        .requestMatchers("/api/admin/**").hasRole(Role.ROLE_ADMIN.name().replace("ROLE_", ""))
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/swagger-ui.html").permitAll()
+                        .requestMatchers("/api-docs/**").permitAll()
+                        .requestMatchers("/v3/api-docs/**").permitAll()
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/trips").permitAll()
+                        .requestMatchers("/api/trips/**").permitAll()
+                        .requestMatchers("/api/categories/**").permitAll()
+                        .requestMatchers("/api/guides/public/**").permitAll()
+                        .requestMatchers("/api/guide/*/trips").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/reviews/**").permitAll()
+                        .requestMatchers("/uploads/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+                .authenticationProvider(authenticationProvider())
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+
+    @Bean
+    public AuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(userDetailsService);
+        authProvider.setPasswordEncoder(passwordEncoder());
+        return authProvider;
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}

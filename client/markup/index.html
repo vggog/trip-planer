@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrailBlazer - Планировщик пеших маршрутов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">TrailBlazer</div>
+    <nav class="nav-links">
+        <a href="#">Маршруты</a>
+        <a href="#">Мои походы</a>
+        <a href="#">Войти</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Откройте мир пеших приключений</h1>
+        <div class="search-card">
+            <form class="search-form">
+                <div class="form-group">
+                    <label for="destination">Куда хотим пойти</label>
+                    <input type="text" id="destination" placeholder="Например, Кавказ, Алтай, Байкал...">
+                </div>
+                <div class="form-group">
+                    <label for="difficulty">Сложность</label>
+                    <select id="difficulty">
+                        <option value="">Любая сложность</option>
+                        <option value="easy">Лёгкая</option>
+                        <option value="medium">Средняя</option>
+                        <option value="hard">Сложная</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dates">Дата похода</label>
+                    <input type="text" id="dates" placeholder="Выберите дату">
+                </div>
+                <button type="submit" class="search-btn">Найти маршруты</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="popular-routes">
+    <div class="section-title">
+        <h2>Все маршруты</h2>
+        <p>Выберите идеальный поход для вашего следующего приключения</p>
+    </div>
+    <div class="routes-grid">
+        <div class="route-card">
+            <div class="route-image" style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')">
+                <div class="route-difficulty difficulty-medium">СРЕДНЯЯ</div>
+            </div>
+            <div class="route-content">
+                <div class="route-header">
+                    <div class="route-title">Эльбрус с юга</div>
+                    <div class="route-distance">24 км</div>
+                </div>
+                <div class="route-points">Азау → Приют 11 → Седловина</div>
+                <div class="route-dates">
+                    <span class="dates-icon">📅</span>
+                    <span class="dates-text">15 - 17 августа 2024 (3 дня)</span>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-header">
+                        <span class="weather-title">Погода на даты похода</span>
+                        <span class="weather-update">Обновлено сегодня</span>
+                    </div>
+                    <div class="weather-days">
+                        <div class="weather-day">
+                            <div class="day-name">15 авг</div>
+                            <div class="weather-icon">☀️</div>
+                            <div class="weather-temp">+18°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">16 авг</div>
+                            <div class="weather-icon">⛅</div>
+                            <div class="weather-temp">+15°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">17 авг</div>
+                            <div class="weather-icon">🌧️</div>
+                            <div class="weather-temp">+12°</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-stats">
+                    <div class="stat">
+                        <span class="stat-value">3 дня</span>
+                        <span class="stat-label">Продолжительность</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">3847 м</span>
+                        <span class="stat-label">Набор высоты</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">2300 м</span>
+                        <span class="stat-label">Макс. высота</span>
+                    </div>
+                </div>
+                <div class="route-map-preview">
+                    <div class="map-placeholder">
+                        <span>📍 Точка сбора: Азау (станция канатной дороги)</span>
+                    </div>
+                </div>
+                <button class="route-btn">Выбрать маршрут</button>
+            </div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-image" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')">
+                <div class="route-difficulty difficulty-easy">ЛЁГКАЯ</div>
+            </div>
+            <div class="route-content">
+                <div class="route-header">
+                    <div class="route-title">Красная Поляна</div>
+                    <div class="route-distance">15 км</div>
+                </div>
+                <div class="route-points">Роза Хутор → хребет Аибга → водопады</div>
+                <div class="route-dates">
+                    <span class="dates-icon">📅</span>
+                    <span class="dates-text">22 августа 2024 (1 день)</span>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-header">
+                        <span class="weather-title">Погода на даты похода</span>
+                        <span class="weather-update">Обновлено сегодня</span>
+                    </div>
+                    <div class="weather-days">
+                        <div class="weather-day">
+                            <div class="day-name">22 авг</div>
+                            <div class="weather-icon">☀️</div>
+                            <div class="weather-temp">+25°</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-stats">
+                    <div class="stat">
+                        <span class="stat-value">1 день</span>
+                        <span class="stat-label">Продолжительность</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">850 м</span>
+                        <span class="stat-label">Набор высоты</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">2320 м</span>
+                        <span class="stat-label">Макс. высота</span>
+                    </div>
+                </div>
+                <div class="route-map-preview">
+                    <div class="map-placeholder">
+                        <span>📍 Точка сбора: Роза Хутор (нижняя станция)</span>
+                    </div>
+                </div>
+                <button class="route-btn">Выбрать маршрут</button>
+            </div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-image" style="background-image: url('https://images.unsplash.com/photo-1464822759849-deb9df5f5b0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')">
+                <div class="route-difficulty difficulty-hard">СЛОЖНАЯ</div>
+            </div>
+            <div class="route-content">
+                <div class="route-header">
+                    <div class="route-title">Плато Бермамыт</div>
+                    <div class="route-distance">42 км</div>
+                </div>
+                <div class="route-points">Кисловодск → Малый Бермамыт → Большой Бермамыт</div>
+                <div class="route-dates">
+                    <span class="dates-icon">📅</span>
+                    <span class="dates-text">10 - 13 сентября 2024 (4 дня)</span>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-header">
+                        <span class="weather-title">Погода на даты похода</span>
+                        <span class="weather-update">Обновлено сегодня</span>
+                    </div>
+                    <div class="weather-days">
+                        <div class="weather-day">
+                            <div class="day-name">10 сен</div>
+                            <div class="weather-icon">🌧️</div>
+                            <div class="weather-temp">+8°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">11 сен</div>
+                            <div class="weather-icon">⛅</div>
+                            <div class="weather-temp">+10°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">12 сен</div>
+                            <div class="weather-icon">☀️</div>
+                            <div class="weather-temp">+15°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">13 сен</div>
+                            <div class="weather-icon">☀️</div>
+                            <div class="weather-temp">+16°</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-stats">
+                    <div class="stat">
+                        <span class="stat-value">4 дня</span>
+                        <span class="stat-label">Продолжительность</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">2591 м</span>
+                        <span class="stat-label">Набор высоты</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">2643 м</span>
+                        <span class="stat-label">Макс. высота</span>
+                    </div>
+                </div>
+                <div class="route-map-preview">
+                    <div class="map-placeholder">
+                        <span>📍 Точка сбора: Кисловодск (центральный вокзал)</span>
+                    </div>
+                </div>
+                <button class="route-btn">Выбрать маршрут</button>
+            </div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-image" style="background-image: url('https://images.unsplash.com/photo-1579033061821-7c5a1bd6b0d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')">
+                <div class="route-difficulty difficulty-easy">ЛЁГКАЯ</div>
+            </div>
+            <div class="route-content">
+                <div class="route-header">
+                    <div class="route-title">Озеро Рица</div>
+                    <div class="route-distance">8 км</div>
+                </div>
+                <div class="route-points">Гагра → Юпшарский каньон → Озеро Рица</div>
+                <div class="route-dates">
+                    <span class="dates-icon">📅</span>
+                    <span class="dates-text">5 - 6 сентября 2024 (2 дня)</span>
+                </div>
+                <div class="weather-info">
+                    <div class="weather-header">
+                        <span class="weather-title">Погода на даты похода</span>
+                        <span class="weather-update">Обновлено сегодня</span>
+                    </div>
+                    <div class="weather-days">
+                        <div class="weather-day">
+                            <div class="day-name">5 сен</div>
+                            <div class="weather-icon">☀️</div>
+                            <div class="weather-temp">+28°</div>
+                        </div>
+                        <div class="weather-day">
+                            <div class="day-name">6 сен</div>
+                            <div class="weather-icon">⛅</div>
+                            <div class="weather-temp">+26°</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="route-stats">
+                    <div class="stat">
+                        <span class="stat-value">2 дня</span>
+                        <span class="stat-label">Продолжительность</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">550 м</span>
+                        <span class="stat-label">Набор высоты</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">950 м</span>
+                        <span class="stat-label">Макс. высота</span>
+                    </div>
+                </div>
+                <div class="route-map-preview">
+                    <div class="map-placeholder">
+                        <span>📍 Точка сбора: Гагра (центральная набережная)</span>
+                    </div>
+                </div>
+                <button class="route-btn">Выбрать маршрут</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="load-more-container">
+        <button class="load-more-btn">Показать ещё маршруты</button>
+    </div>
+</section>
+
+<section class="gallery">
+    <div class="section-title">
+        <h2>Галерея впечатлений</h2>
+        <p>Реальные фото с наших маршрутов от участников походов</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Вид на Эльбрус">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Эльбрус</span>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Горный хребет">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Красная Поляна</span>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Горное озеро и лес">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Горные озёра</span>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Горное озеро и лес">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Горные озёра</span>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Снежные горы">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Снежные вершины</span>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Горное озеро">
+            <div class="gallery-overlay">
+                <span class="gallery-location">Озеро Рица</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>TrailBlazer</h3>
+            <p>Ваш надежный проводник в мире пешего туризма</p>
+        </div>
+        <div class="footer-section">
+            <h3>Маршруты</h3>
+            <ul class="footer-links">
+                <li><a href="#">Кавказ</a></li>
+                <li><a href="#">Алтай</a></li>
+                <li><a href="#">Камчатка</a></li>
+                <li><a href="#">Урал</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Поддержка</h3>
+            <ul class="footer-links">
+                <li><a href="#">Безопасность в походе</a></li>
+                <li><a href="#">Советы новичкам</a></li>
+                <li><a href="#">Контакты</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2024 TrailBlazer. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Контейнер страницы */
+.admin-container {
+    padding: 120px 5% 60px; /* Отступ с учетом фиксированного хедера */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.admin-title {
+    font-size: 2.5rem;
+    color: #2d5016;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Навигация (Вкладки) */
+.tabs-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.tab-btn {
+    background: white;
+    color: #2d5016;
+    border: 2px solid #2d5016;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    background: #f0f4ee;
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: #2d5016;
+    color: white;
+    box-shadow: 0 5px 15px rgba(45, 80, 22, 0.3);
+}
+
+/* Карточки гидов (адаптировано под .route-card) */
+.guide-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.guide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.guide-name {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #2d5016;
+    margin-bottom: 10px;
+}

@@ -1,0 +1,224 @@
+:root {
+  --chat-bg: #fdfdfd;
+  --sidebar-bg: #ffffff;
+  --primary-green: #2d5016;
+  --incoming-msg: #ffffff;
+  --outgoing-msg: #e1ffc7;
+  --text-main: #333333;
+  --text-muted: #888888;
+  --accent-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- Layout --- */
+.chats-page {
+  display: flex;
+  /* Вычитаем высоту шапки TrailPlanner, чтобы убрать общий скролл страницы */
+  height: calc(100vh - 65px); 
+  background-color: var(--chat-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden; /* Запрещаем скролл всей странице */
+}
+
+/* --- Sidebar --- */
+.chats-sidebar {
+  width: 350px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+}
+
+.chats-header {
+  padding: 20px;
+  background: white;
+  z-index: 10;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.chats-header h2 {
+  margin: 0;
+  color: var(--primary-green);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.status-indicator {
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-indicator::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-indicator.online { color: #4caf50; }
+.status-indicator.online::before { background: #4caf50; }
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid #f9f9f9;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chat-item:hover { background: #f5f7f5; }
+.chat-item.active {
+  background: #f0f4ee;
+  border-left: 4px solid var(--primary-green);
+}
+
+/* --- Chat Window --- */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #e5ddd5;
+  /* Типовой паттерн мессенджеров */
+  background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+  background-repeat: repeat;
+  overflow: hidden; 
+}
+
+.chat-active-header {
+  padding: 12px 25px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  z-index: 5;
+}
+
+.messages-container {
+  flex: 1; /* Занимает всё место между заголовком и вводом */
+  overflow-y: auto; /* Скролл только внутри списка сообщений */
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-width: thin;
+}
+
+/* Стилизация скроллбара для Chrome/Safari */
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+.messages-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+/* --- Bubbles --- */
+.message-bubble {
+  max-width: 75%;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-bubble.outgoing {
+  align-self: flex-end;
+  background-color: var(--outgoing-msg);
+  border-radius: 10px 0 10px 10px;
+}
+
+.message-bubble.incoming {
+  align-self: flex-start;
+  background-color: var(--incoming-msg);
+  border-radius: 0 10px 10px 10px;
+}
+
+.message-sender-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #d66d0e;
+  margin-bottom: 2px;
+}
+
+.message-content {
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+.message-info {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.read-status { color: #4fc3f7; }
+
+/* --- Input Area --- */
+.chat-input-area {
+  padding: 12px 20px;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #ddd;
+  flex-shrink: 0; /* Не дает области ввода сжиматься */
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  outline: none;
+  resize: none;
+  min-height: 44px;
+  max-height: calc(1.4em * 10 + 20px);
+  line-height: 1.4;
+  overflow-y: hidden;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.send-btn {
+  background: var(--primary-green);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-btn:disabled { background: #ccc; }
+
+.chat-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}

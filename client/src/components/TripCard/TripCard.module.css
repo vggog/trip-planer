@@ -1,0 +1,87 @@
+.routeCard {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.routeCard:hover { transform: translateY(-5px); }
+
+.routeImage {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.routeContent { padding: 1.5rem; }
+
+.routeHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.routeTitle { font-size: 1.2rem; font-weight: bold; color: #2d5016; }
+.routePrice { font-weight: bold; color: #4a7c1f; }
+
+.routePoints { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+
+.routeDates {
+    display: flex;
+    align-items: center;
+    background: #e8f5e8;
+    padding: 0.6rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: #2d5016;
+}
+
+.routeStats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: #f8f9fa;
+    padding: 0.8rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.statValue { display: block; font-weight: bold; color: #2d5016; }
+.statLabel { font-size: 0.75rem; color: #888; }
+
+.routeBtn {
+    width: 100%;
+    background: #2d5016;
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.routeBtn:hover { background: #1f3710; }
+
+.routeDifficulty {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.difficultyEasy { background: #e8f5e8; color: #2d5016; }
+.difficultyMedium { background: #fff3cd; color: #856404; }
+.difficultyHard { background: #f8d7da; color: #721c24; }
+
+.statusInProgress { background: #d1ecff; color: #0b4f7a; }
+.statusCompleted { background: #ececec; color: #4f4f4f; }
